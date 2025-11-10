@@ -12,6 +12,8 @@ public class TestRunner {
                 return result;
             }
 
+            obj
+
 
         }
     }
@@ -73,7 +75,13 @@ public class TestRunner {
             Throwable cause = e.getCause() != null ? e.getCause() : e;
             publisher.publish("ERROR: " + cause.getClass().getSimpleName() + "\n");
         }finally {
-
+            try{
+                if (tearDownMethod != null) {
+                    tearDownMethod.invoke(testInstance);
+                }
+            }catch (Exception e){
+                publisher.publish("WARNING: tearDown threw exception: " + e.getClass().getSimpleName() + "\n");
+            }
         }
     }
 
