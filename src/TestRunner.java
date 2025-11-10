@@ -58,7 +58,22 @@ public class TestRunner {
         publisher.publish("Running test method: " + methodName);
 
         try{
-            if()
+            if(setUpMethod != null) {
+                setUpMethod.invoke(testInstance);
+            }
+
+            boolean testResult = (boolean) testMethod.invoke(testInstance);
+
+            if(testResult){
+                publisher.publish("PASSED\n");
+            }else{
+                publisher.publish("FAILED\n");
+            }
+        }catch (Exception e){
+            Throwable cause = e.getCause() != null ? e.getCause() : e;
+            publisher.publish("ERROR: " + cause.getClass().getSimpleName() + "\n");
+        }finally {
+
         }
     }
 
