@@ -21,6 +21,15 @@ public class MyUnitTesterGui extends JFrame
         classNameField = new JTextField();
         runButton = new JButton("Run Test");
 
+        topPanel.add(label,BorderLayout.WEST);
+        topPanel.add(classNameField,BorderLayout.CENTER);
+        topPanel.add(runButton,BorderLayout.EAST);
+
+        outputArea = new JTextArea();
+        outputArea.setEditable(false);
+        outputArea.setFont(new Font("Monospaced",Font.PLAIN,10));
+
+
 
     }
 }
