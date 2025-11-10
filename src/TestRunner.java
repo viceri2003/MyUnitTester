@@ -11,8 +11,8 @@ public class TestRunner {
                 System.err.println("Error: Class does not implement se.umu.cs.unittest.TestClass");
                 return result;
             }
-
-            obj
+            Object testInstance;
+            testInstance = testClass.getDeclaredConstructors() ;
 
 
         }
