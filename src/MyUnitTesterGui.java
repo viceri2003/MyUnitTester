@@ -1,9 +1,25 @@
 import javax.swing.*;
+import java.awt.*;
 
 public class MyUnitTesterGui extends JFrame
 {
+    private JTextField classNameField;
+    private JTextArea outputArea;
+    private JButton runButton;
+
     public MyUnitTesterGui(){
         setTitle("MyUnitTester");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(400,400);
+        setLocationRelativeTo(null);
+
+        JPanel mainPanel = new JPanel(new BorderLayout(10,10));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+
+        JPanel topPanel = new JPanel(new  BorderLayout(10, 10));
+        JLabel label = new JLabel("Test Class: ");
+        classNameField = new JTextField();
+        runButton = new JButton("Run Test");
 
 
     }
