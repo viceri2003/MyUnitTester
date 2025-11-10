@@ -50,8 +50,17 @@ public class TestRunner {
                 method.getParameterCount() == 0 &&
                 method.getReturnType() == boolean.class &&
                 Modifier.isPublic(method.getModifiers());
+    }
 
+    private void runSingletest(Object testInstance, Method testMethod, Method setUpMethod, Method tearDownMethod, TestResult result, OutputPublisher publisher) {
 
+        String methodName = testMethod.getName();
+        publisher.publish("Running test method: " + methodName);
+
+        try{
+            if()
+        }
+    }
 
 
 
