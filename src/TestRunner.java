@@ -1,4 +1,37 @@
+import java.lang.reflect.Method;
+
 public class TestRunner {
+    public TestResult runTests(String className, OutputPublisher publisher){
+        TestResult result = new TestResult();
+
+        try {
+            Class<?> testClass = Class.forName(className);
+            if (!isValidTestClass(testClass)) {
+                System.err.println("Error: Class does not implement se.umu.cs.unittest.TestClass");
+                return result;
+            }
+
+
+        }
+    }
+
+    private boolean isValidTestClass(Class<?> clazz) {
+        try {
+            Class<?> testClassInterface = Class.forName("se.umu.cs.unittest.TestClass");
+            return testClassInterface.isAssignableFrom(clazz);
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
+    private Method findMethod(Class<?> clazz, String methodName) {
+        try {
+            return clazz.getMethod(methodName);
+        } catch (NoSuchMethodException e) {
+            return null;
+        }
+    }
+
 
 
 }
