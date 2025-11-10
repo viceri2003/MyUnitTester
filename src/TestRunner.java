@@ -1,4 +1,5 @@
 import java.lang.reflect.Method;
+import java.util.*;
 
 public class TestRunner {
     public TestResult runTests(String className, OutputPublisher publisher){
@@ -31,6 +32,26 @@ public class TestRunner {
             return null;
         }
     }
+
+    private List<Method> findTestMethods(Class<?> clazz) {
+        List<Method> testMethods = new ArrayList<>();
+        Method[] methods = clazz.getDeclaredMethods();
+
+        for (Method method : methods) {
+            if (isTestMethod(method)) {
+                testMethods.add(method);
+            }
+        }
+
+        return testMethods;
+    }
+    private boolean isTestMethod(Method method) {
+        return method.getName().startsWith("test") &&
+                method.getParameterCount() == 0 &&
+                method.getReturnType() == boolean.class &&
+                Modifier.isPublic(method.getModifiers());
+
+
 
 
 
